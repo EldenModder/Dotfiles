@@ -1,0 +1,92 @@
+return {
+     -- LSP core
+     {
+          "hrsh7th/nvim-cmp",
+          dependencies = {
+               -- Autocomplete engines
+               "hrsh7th/cmp-nvim-lsp",
+               "L3MON4D3/LuaSnip",
+               "saadparwaiz1/cmp_luasnip"
+          },
+          config = function()
+               -- nvim-cmp setup
+               local cmp = require("cmp")
+               local luasnip = require("luasnip")
+
+               cmp.setup({
+                    snippet = {
+                         expand = function(args) luasnip.lsp_expand(args.body) end,
+                    },
+                    mapping = cmp.mapping.preset.insert({
+                         ["<CR>"] = cmp.mapping.confirm({ select = true}),
+                         ["<Tab>"] = cmp.mapping(function(fallback)
+                              if cmp.visible() then
+                                   cmp.select_next_item()
+                              elseif luasnip.expand_or_jumpable() then
+                                   luasnip.expand_or_jump()
+                              else
+                                   fallback()
+                              end
+                         end, { "i", "s"}),
+                         ["<S-Tab>"] = cmp.mapping(function(fallback)
+                              if cmp.visible() then
+                                   cmp.select_prev_item()
+                              elseif luasnip.jumpable(-1) then
+                                   luasnip.jump(-1)
+                              else
+                                   fallback()
+                              end
+                         end, { "i", "s" }),
+                    }),
+                    sources ={
+                         { name = "nvim_lsp" },
+                         { name = "luasnip" },
+                    },
+               })
+          end,
+     },
+     -- LSP (Neovim 0.11+ native API)
+     {
+          "neovim/nvim-lspconfig", -- Kept for configs/types and compatibilities, but don't use lspconfig.setup() anymore
+          config = function()
+               local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
+
+               -- Register OmniSharp with the new API
+               vim.lsp.config("csharp_ls", {
+                    cmd = { "csharp-ls"},
+                    capabilities = capabilities,
+
+               -- Root = .sln / .csproj / git (Unity)
+               root_dir = function(fname)
+                    return vim.fs.root(fname, function(name)
+                         return name:match("%.sln$") or name:match("%.csproj") or name == ".git"
+                    end)
+               end,
+          })
+
+          -- Activate the server
+          vim.lsp.enable("csharp_ls")
+
+          --force attach when a c# file is open
+          vim.api.nvim_create_autocmd("FileType", {
+               pattern = "cs",
+               callback = function()
+                    vim.lsp.enable("csharp_ls")
+               end,
+          })
+
+          --LSP Keymaps
+          local opts = { noremap = true, silent = true }
+          local keymap = vim.keymap.set
+          keymap("n", "gd", vim.lsp.buf.definition, opts)
+          keymap("n", "gr", vim.lsp.buf.references, opts)
+          keymap("n", "K", vim.lsp.buf.hover, opts)
+          keymap("n", "<leader>rn", vim.lsp.buf.rename, opts)
+          keymap("n", "<leader>ca", vim.lsp.buf.code_action, opts)
+          keymap("n", "<leader>f", function() vim.lsp.buf.format({ async = true}) end, opts)
+     end,
+     }
+}
+
+

@@ -1,0 +1,104 @@
+general.live_config_reload = true
+working_directory = "None"
+
+[env]
+TERM = "xterm-256color"
+
+[bell]
+animation = "EaseOutCirc"
+color = "0x464d6a"
+duration = 0
+
+[colors]
+draw_bold_text_with_bright_colors = true
+
+[colors.primary]
+background = "#1c1c1c"
+foreground = "#e0e0e0"
+
+[colors.cursor]
+text = "#1c1c1c"
+cursor = "#c0c0c0"
+
+[colors.selection]
+text = "#ffffff"
+background = "#444444"
+
+[colors.normal]
+black = "#1c1c1c"
+red = "#d53c3c"
+green = "#6e9887"
+yellow = "#bfa35c"
+blue = "#5c7eab"
+magenta = "#9a7082"
+cyan = "#7bbeb2"
+white = "#e0e0e0"
+
+[colors.bright]
+black = "#2e2e2e"
+red = "#ff6b6b"
+green = "#8dcbb5"
+yellow = "#ffdf7e"
+blue = "#8faedb"
+magenta = "#d4a5bb"
+cyan = "#9ce7dd"
+white = "#ffffff"
+
+[window]
+startup_mode = "Windowed"
+title = "Yorha Terminal ver 1.22474487139.."
+dynamic_title = false
+opacity = 0.8
+decorations = "Full"
+decorations_theme_variant = "Dark"
+blur = false
+dynamic_padding = true
+dimensions = { columns = 100, lines = 25}
+
+[window.class]
+general = "Alacritty"
+instance = "Alacritty"
+
+[window.padding]
+x = 5
+y = 5
+
+[cursor]
+blink_interval = 500
+thickness = 0.15
+unfocused_hollow = true
+
+[cursor.style]
+blinking = "On"
+shape = "Beam"
+
+[font]
+size = 14
+
+[font.normal]
+family = "Caskaydia Cove Nerd Font"
+style = "Regular"
+
+[font.offset]
+x = 3
+y = 3
+
+[mouse]
+hide_when_typing = false
+
+[[mouse.bindings]]
+action = "PasteSelection"
+mouse = "Middle"
+
+[[mouse.bindings]]
+action = "Copy"
+mouse = "Right"
+
+[scrolling]
+history = 500
+multiplier = 1
+
+
+
+
+
